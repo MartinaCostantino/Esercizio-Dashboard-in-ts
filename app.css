@@ -1,0 +1,242 @@
+ 
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial;
+      margin: 0;
+      display: flex;
+      background: #f5f6fa;
+    }
+
+    nav {
+      width: 220px;
+      background: #3f74bc;
+      color: #fff;
+      min-height: 100vh;
+      padding-top: 10px;
+      border-radius: 0 10px;
+    }
+     #userInfo {
+      color: #05e527;
+      padding: 10px 10px;
+      font-size: 18px;
+    }
+    #userInfo span{
+      height: 40px;
+    }
+
+    nav button {
+      width: 100%;
+      padding: 20px 12px;
+      border: none;
+      background: none;
+      color: #d2dae2;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+      font-size: medium;
+    }
+
+    nav button:hover {
+      background: #485460;
+      color: #fff;
+      padding-left: 16px;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #2196f3;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .searchBox {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    #userFilter, input, #limitSelect  {
+      padding: 10px 12px;
+      border: 1px solid #5599f5;
+      border-radius: 20px;
+      outline: none;
+      color: #2196f3;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 1px solid #5599f5;
+      border-radius: 20px;
+      cursor: pointer;
+      background: white;
+      color: #5599f5;
+      transition: 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #74b9ff;
+      color: whitesmoke;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      background: #b2bec3;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th {
+      color: #2196f3;
+      background: #E1F5FE;
+      padding: 12px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    td {
+      font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .pagination {
+      margin-top: 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #2196f3;
+    }
+
+    .pagination button {
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #2196f3;
+      background: #fff;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      transition: 0.2s;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      background: #dfe6e9;
+      color: #2196f3;
+      transform: translateY(-1px);
+    }
+
+    .pagination button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2d3436;
+      color: white;
+      padding: 14px 16px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+     .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #modalTitle {
+      margin: 0;
+      color: #2196f3;
+    }
+
+    .modal-content textarea {
+      height: 120px;
+      resize: none;
+      border-radius: 12px;
+      border-color: #87b7f8;
+    }
+   .form-group {
+      display: flex;
+      gap: 10px;
+      display: flex;
+      align-items: stretch;
+      flex-direction: column;
+    }
+   footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+   }
+    
+
+   /* LOGIN SCREEN */
+
+    #loginScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #3f74bc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background: white;
+      padding: 42px 40px;
+      border-radius: 68px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 300px;
+      box-shadow: 0 4px 9px rgba(0,0,0,0.2);
+    }
