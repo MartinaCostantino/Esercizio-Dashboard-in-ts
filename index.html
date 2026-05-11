@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+
+   <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+  <div id="loginScreen" style="display:none;">
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <button id="btn-login" onclick="login()">Accedi</button>
+  </div>
+</div>
+
+<div id="app">
+<nav>
+  <button onclick="loadSection('posts')">Post</button>
+  <button onclick="loadSection('comments')">Commenti</button>
+  <button onclick="loadSection('users')">Utenti</button>
+  <button onclick="loadSection('roles')">Ruoli</button>
+  <button onclick="loadTrash()">Cestino</button>
+  <hr/>  
+  <div id="userInfo">
+  🟢 <span id="loggedUsername"></span>
+  <button id="btn-logout" onclick="logout()">Logout</button>
+</div>
+</nav>
+
+<main>
+
+  <div class="topbar">
+    <h1 id="title"></h1>
+
+    <select id="userFilter"  onchange="fetchData()">
+    <option>Tutti utenti</option>
+    </select>
+
+    <div class="searchBox">
+      <input id="search" placeholder="Cerca..." onkeydown="if(event.key==='Enter') fetchData()" />
+      <button onclick="fetchData()">Cerca</button>
+    </div>
+     <button onclick="openModal()">+ Nuovo</button>
+  </div>
+
+  <table>
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <footer>
+  <div class="pagination">
+    <button id="firstBtn" onclick="goToPage(1)"><<</button>
+    <button id="prevBtn" onclick="changePage(-1)"><</button>
+    <span id="pageInfo">1</span>
+    <button id="nextBtn" onclick="changePage(1)">></button>
+    <button id="lastBtn" onclick="goToLast()">>></button>
+  </div>
+  <select id="limitSelect" onchange="changeLimit()">
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="15">15</option>
+      <option value="20">20</option>
+  </select>
+</footer>
+</main>
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Nuovo elemento</h3>
+
+    <!-- POSTS -->
+    <div id="form-posts" class="form-group">
+      <input id="m_title" placeholder="Title" />
+      <textarea id="m_content" placeholder="Content"></textarea>
+    </div>
+
+    <!-- COMMENTS -->
+    <div id="form-comments" class="form-group" style="display:none">
+      <input id="m_postId" placeholder="PostId" />
+      <textarea id="m_body" placeholder="Commento"></textarea>
+    </div>
+
+    <!-- USERS -->
+    <div id="form-users" class="form-group" style="display:none">
+      <input id="m_username" placeholder="Username" />
+      <input id="m_email" placeholder="Email" />
+      <input id="m_roleId" placeholder="Role (admin/editor/user)" />
+    </div>
+
+    <button onclick="saveItem()">Salva</button>
+    <button onclick="closeModal()">Annulla</button>
+  </div>
+</div>
+</div>
+<script type="module" src="/dist/app.js"></script>
+
+</body>
+</html>
